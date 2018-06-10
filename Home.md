@@ -1,12 +1,20 @@
 # Introduction
-**Animation API** is a collection of Lua functions that allows one to easily manipulate camera and character controls in order to assist with machinema making.  All the public functions that this API uses are stored in _G.AnimationAPI.  They are accessed through a dot rather than a colon: `api.SetCharAnimation()` is valid, as `api:SetCharAnimation()` isn't.
-
-# Methods
-Arguments are named and encapsulated within a table so that their order may be more flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures): `api.SetCharAnimation()` for instance, can receive either an `AnimName [String]`, a `AnimSequence [KeyframeSequence]`, or a `AnimID [Long Integer]` bundled together with `Character [Model]`.
+**Animation API** is a collection of Lua functions that allows one to easily manipulate camera and character controls in order to assist with machinema making.  All the public functions that this API uses are stored in ``_G.AnimationAPI``; note that the library isn't loaded immediately, so make sure to execute the following code before a script accesses the API:
+```lua
+while not _G.AnimationAPI do wait() end
+```
+It is suggested that you assign a variable to the library once it has finished loading, preferably one that is distinctive from other variables in code.
+```lua
+local AnimAPI = _G.AnimationAPI
+```
+Every API function is accessed through a dot rather than through  a colon: `AnimAPI.SetCharAnimation()` is valid, as `AnimAPI:SetCharAnimation()` isn't.
 
 ***
 
-## SetCharAnimation
+# Methods
+Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures): `AnimAPI.SetCharacterAnimation()` for instance, can receive either an `AnimName [String]`, a `AnimSequence [KeyframeSequence]`, or a `AnimID [Long Integer]` bundled together with `Character [Model]`.
+
+## SetCharacterAnimation
 **``Character [Model], AnimName [String]``** » *Plays a named character animation (such as 'run' and 'climb') on said 
 character.*
 
@@ -14,4 +22,21 @@ character.*
 
 **``Character [Model], AnimID [Long Integer]``** » *Plays an animation from an ID on said character.*
 
-## E
+## GenerateCharacter
+**``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], UserID [Long Integer]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
+
+**``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], Appearance [Model]``** » *Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
+
+## DressUpRig
+**``Character [Instance], UserID [Long Integer]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
+
+**``Character [Instance], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
+
+## IsAppearance
+**``{SINGLE ARGUMENT}``** » *Returns ``true`` if the object passed in contains appearance information usable by the API.*
+
+## IsCharacter
+**``{SINGLE ARGUMENT}``** » *Returns ``true`` if the object passed in is a character object usable by the API.*
+
+## GetAppearance
+**``UserID [Long Integer]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
