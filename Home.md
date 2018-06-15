@@ -7,20 +7,23 @@ It is suggested that you assign a variable to the library once it has finished l
 ```lua
 local AnimAPI = _G.AnimationAPI
 ```
-Every API function is accessed through a dot rather than through  a colon: `AnimAPI.SetCharAnimation()` is valid, as `AnimAPI:SetCharAnimation()` isn't.
+All functions are asynchronous and throws unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayCharAnimation()` is valid, as `AnimAPI:PlayCharacterAnimation()` isn't.
 
 ***
 
 # Methods
 Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures): `AnimAPI.SetCharacterAnimation()` for instance, can receive either an `AnimName [String]`, a `AnimSequence [KeyframeSequence]`, or a `AnimID [Long Integer]` bundled together with `Character [Model]`.
 
-## SetCharacterAnimation
+## PlayCharacterAnimation
 **``Character [Model], AnimName [String]``** » *Plays a named character animation (such as 'run' and 'climb') on said 
 character.*
 
 **``Character [Model], AnimSequence [KeyframeSequence]``** » *Plays a KeyframeSequence on said character.  *Only available in Studio.**
 
 **``Character [Model], AnimID [Long Integer]``** » *Plays an animation from an ID on said character.*
+
+## StopCharacterAnimation
+**``{SINGLE ARGUMENT}``** » *Stops current action from ``PlayCharacterAnimation``.
 
 ## GenerateCharacter
 **``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], UserID [Long Integer]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
