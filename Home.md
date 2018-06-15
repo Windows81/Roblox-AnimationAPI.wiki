@@ -46,11 +46,11 @@ character.*
 
 
 ## InterpolateCamera
-**``Tweens [Array], Time [Number] = 1``** » *Interpolates the camera through steps as specified in ``Tweens``.  Time is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  ``Tweens`` is a table containing any the following:
+**``Tweens [Array], Time [Number] = 1``** » *Interpolates the camera through steps as specified in ``Tweens``.  Time is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  ``Tweens`` is a table containing any the following:*
 * Sub-tables that contain the CFrame and duration data for each step
 * A CFrame value to which the camera will tween to with a default duration of ``Time``.
 
-For clarification, this method can be formatted as:*
+For clarification, this method can be formatted as:
 ```lua
 AnimAPI.InterpolateCamera{ Time = 2.7,
 	Tweens = {
