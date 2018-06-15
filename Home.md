@@ -43,3 +43,7 @@ character.*
 
 ## GetAppearance
 **``UserID [Long Integer]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
+
+
+## InterpolateCamera
+
