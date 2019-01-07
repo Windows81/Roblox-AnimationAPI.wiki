@@ -1,5 +1,5 @@
 # Introduction
-**Animation API** is a collection of Lua functions that allows one to easily manipulate camera and character controls in order to assist with machinema making.  It can be installed as a plugin from the [Rōblox catalogue](https://www.roblox.com/catalog/2723483316/redirect) or inserted as a `Script` into either the game's `Workspace` or `ServerScriptService` services.  All the public functions that this API uses are stored in ``_G.AnimationAPI``; note that the library isn't loaded immediately, so make sure to execute the following code before a script accesses the API:
+**Animation API** is a comprehensive collection of Lua functions that allows one to easily manipulate camera and character controls in order to assist with machinema making.  This library has been designed to facilitate programmers to control everything in a scene without having to consult other APIs.  It can be installed as a plugin from the [Rōblox catalogue](https://www.roblox.com/catalog/2723483316/redirect) or inserted as a `Script` into either the game's `Workspace` or `ServerScriptService` services.  All the public functions that this API uses are stored in ``_G.AnimationAPI``; note that the library isn't loaded immediately, so make sure to execute the following code before a script accesses the API:
 ```lua
 while not _G.AnimationAPI do wait() end
 ```
@@ -7,11 +7,11 @@ It is recommended that you assign a script-local variable to the library once it
 ```lua
 local AnimAPI = _G.AnimationAPI
 ```
-All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayCharAnimation()` is valid, as `AnimAPI:PlayCharacterAnimation()` isn't.
-
 ***
 
 # Methods
+All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayCharAnimation()` is valid, as `AnimAPI:PlayCharacterAnimation()` isn't.
+
 Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures): `AnimAPI.SetCharacterAnimation()` for instance, can receive either an `AnimName [String]`, a `AnimSequence [KeyframeSequence]`, or a `AnimID [Long Integer]` bundled together with `Character [Model]`.
 
 ## PlayCharacterAnimation
