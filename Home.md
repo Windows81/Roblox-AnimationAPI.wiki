@@ -35,11 +35,14 @@ character.*
 
 **``Character [Character], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
 
+## IsID
+**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a valid integer greater than or equal to 1.*
+
 ## IsAppearance
-**``{SINGLE ARGUMENT}``** » *Returns ``true`` if the object passed in contains appearance information usable by the API.*
+**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in contains appearance information usable by the API.*
 
 ## IsCharacter
-**``{SINGLE ARGUMENT}``** » *Returns ``true`` if the object passed in is a character object usable by the API.*
+**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a character object usable by the API.*
 
 ## GetAppearance
 **``UserID [Long Integer]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
@@ -48,7 +51,7 @@ character.*
 **``Character [Character], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
 
 ## GetCharacterMetaclass
-**``{SINGLE ARGUMENT [Model]}``** » *Generates a metatable-based pseudo-class that allows for easier interfacing between the character's poperties.  The following snippets of code produce the same result:*
+**``{SINGLE ARGUMENT [Character]}``** » *Generates a metatable-based pseudo-class that allows for easier interfacing between the character's poperties.  The following snippets of code produce the same result:*
 ```lua
 AnimAPI.GetCharacterMetaclass(char).WalkSpeed = 127
 ```
