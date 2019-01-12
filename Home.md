@@ -12,15 +12,15 @@ local AnimAPI = _G.AnimationAPI
 # Methods
 All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayCharAnimation()` is valid, as `AnimAPI:PlayCharacterAnimation()` isn't.
 
-Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures): `AnimAPI.SetCharacterAnimation()` for instance, can receive either an `AnimName [String]`, a `AnimSequence [KeyframeSequence]`, or a `AnimID [Long Integer]` bundled together with `Character [Model]`.
+Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures): `AnimAPI.SetCharacterAnimation()` for instance, can receive either an `AnimName [String]`, a `AnimSequence [KeyframeSequence]`, or a `AnimID [Long Integer]` bundled together with `Character [Character]`.
 
 ## PlayCharacterAnimation
-**``Character [Model], AnimName [String]``** » *Plays a named character animation (such as 'run' and 'climb') on said 
+**``Character [Character], AnimName [String]``** » *Plays a named character animation (such as 'run' and 'climb') on said 
 character.*
 
-**``Character [Model], AnimSequence [KeyframeSequence]``** » *Plays a KeyframeSequence on said character.  *Only available in Studio.**
+**``Character [Character], AnimSequence [KeyframeSequence]``** » *Plays a KeyframeSequence on said character.  *Only available in Studio.**
 
-**``Character [Model], AnimID [Long Integer]``** » *Plays an animation from an ID on said character.*
+**``Character [Character], AnimID [Long Integer]``** » *Plays an animation from an ID on said character.*
 
 ## StopCharacterAnimation
 **``{SINGLE ARGUMENT [Model]}``** » *Stops current action from ``PlayCharacterAnimation``.*
@@ -31,9 +31,9 @@ character.*
 **``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], Appearance [Model]``** » *Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
 
 ## DressUpRig
-**``Character [Model], UserID [Long Integer]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
+**``Character [Character], UserID [Long Integer]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
 
-**``Character [Model], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
+**``Character [Character], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
 
 ## IsAppearance
 **``{SINGLE ARGUMENT}``** » *Returns ``true`` if the object passed in contains appearance information usable by the API.*
@@ -45,7 +45,7 @@ character.*
 **``UserID [Long Integer]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
 
 ## SetPremadeState *(not recommended)*
-**``Character [Model], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
+**``Character [Character], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
 
 ## GetCharacterMetaclass
 **``{SINGLE ARGUMENT [Model]}``** » *Generates a metatable-based pseudo-class that allows for easier interfacing between the character's poperties.  The following snippets of code produce the same result:*
