@@ -23,7 +23,7 @@ character.*
 **``Character [Model], AnimID [Long Integer]``** » *Plays an animation from an ID on said character.*
 
 ## StopCharacterAnimation
-**``{SINGLE ARGUMENT}``** » *Stops current action from ``PlayCharacterAnimation``.*
+**``{SINGLE ARGUMENT [Model]}``** » *Stops current action from ``PlayCharacterAnimation``.*
 
 ## GenerateCharacter
 **``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], UserID [Long Integer]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
@@ -31,9 +31,9 @@ character.*
 **``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], Appearance [Model]``** » *Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
 
 ## DressUpRig
-**``Character [Instance], UserID [Long Integer]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
+**``Character [Model], UserID [Long Integer]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
 
-**``Character [Instance], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
+**``Character [Model], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
 
 ## IsAppearance
 **``{SINGLE ARGUMENT}``** » *Returns ``true`` if the object passed in contains appearance information usable by the API.*
@@ -45,7 +45,19 @@ character.*
 **``UserID [Long Integer]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
 
 ## SetPremadeState *(not recommended)*
-**``Character [Instance], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
+**``Character [Model], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
+
+## GetCharacterMetaclass
+**``{SINGLE ARGUMENT [Model]}``** » *Generates a metatable-based pseudo-class that allows for easier interfacing between the character's poperties.  The following snippets of code produce the same result:*
+```lua
+AnimAPI.GetCharacterMetaclass(char).WalkSpeed = 127
+```
+```lua
+AnimAPI.GetCharacterMetaclass(char).Humanoid.WalkSpeed = 127
+```
+```lua
+char.Humanoid.WalkSpeed = 127
+```
 
 
 ## InterpolateCamera
