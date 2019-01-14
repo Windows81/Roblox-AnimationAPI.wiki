@@ -47,7 +47,7 @@ character.*
 ## GetAppearance
 **``UserID [Long Integer]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
 
-## SetPremadeState *(not recommended)*
+## SetPremadeState
 **``Character [Character], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
 
 ## GetCharacterMetaclass
