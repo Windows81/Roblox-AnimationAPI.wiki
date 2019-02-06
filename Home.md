@@ -79,19 +79,3 @@ AnimAPI.Tween{
 	Time = 1, EasingDirection = Enum.EasingDirection.InOut,
 }
 ```
-
-### ~InterpolateCamera~
-**``Tweens [Array], Time [Float ≥ 0] = 1``** » *Interpolates the camera through steps as specified in ``Tweens``.  Time is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  ``Tweens`` is a table containing any the following:*
-* Sub-tables that contain the CFrame and duration data for each step
-* A CFrame value to which the camera will tween to with a default duration of ``Time``.
-
-For clarification, this method can be formatted as:
-```lua
-AnimAPI.InterpolateCamera{ Time = 2.7,
-	Tweens = {
-		{ CFrame.new(6, 1, 4), 4.2 },
-		{ 6, CFrame.new(2, 1, 5.3) }, -- Order does not matter.
-		CFrame.new(2, 0, 7), -- Automatically sets the duration to 2.7 seconds.
-	}
-}
-```
