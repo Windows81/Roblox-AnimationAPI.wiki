@@ -12,7 +12,7 @@ local AnimAPI = _G.AnimationAPI
 # Methods
 All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayCharAnimation()` is valid, as `AnimAPI:PlayCharacterAnimation()` isn't.
 
-Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures): `AnimAPI.SetCharacterAnimation()` for instance, can receive either an `AnimName [String]`, a `AnimSequence [KeyframeSequence]`, or a `AnimID [Long Integer]` bundled together with `Character [Character]`.
+Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures): `AnimAPI.SetCharacterAnimation()` for instance, can receive either an `AnimName [String]`, a `AnimSequence [KeyframeSequence]`, or a `AnimID [Long Integer ≥ 1]` bundled together with `Character [Character]`.
 
 ## PlayCharacterAnimation
 **``Character [Character], AnimName [String]``** » *Plays a named character animation (such as 'run' and 'climb') on said 
@@ -20,18 +20,18 @@ character.*
 
 **``Character [Character], AnimSequence [KeyframeSequence]``** » *Plays a KeyframeSequence on said character.  *Only available in Studio.**
 
-**``Character [Character], AnimID [Long Integer]``** » *Plays an animation from an ID on said character.*
+**``Character [Character], AnimID [Long Integer ≥ 1]``** » *Plays an animation from an ID on said character.*
 
 ## StopCharacterAnimation
 **``{SINGLE ARGUMENT [Model]}``** » *Stops current action from ``PlayCharacterAnimation``.*
 
 ## GenerateCharacter
-**``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], UserID [Long Integer]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
+**``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], UserID [Long Integer ≥ 1]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
 
 **``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], Appearance [Model]``** » *Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
 
 ## DressUpRig
-**``Character [Character], UserID [Long Integer]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
+**``Character [Character], UserID [Long Integer ≥ 1]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
 
 **``Character [Character], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
 
@@ -45,7 +45,7 @@ character.*
 **``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a character object usable by the API.*
 
 ## GetAppearance
-**``UserID [Long Integer]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
+**``UserID [Long Integer ≥ 1]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
 
 ## SetPremadeState
 **``Character [Character], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
@@ -61,10 +61,13 @@ AnimAPI.GetCharacterMetaclass(char).Humanoid.WalkSpeed = 127
 ```lua
 char.Humanoid.WalkSpeed = 127
 ```
+## Tween
+**``Object [Instance], ToValue [Variant], Property [String], TweenInfo [TweenInfo]``** » *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, using settings from `TweenInfo`.
 
+**``Object [Instance], ToValue [Variant], Property [String], Time [Float ≥ 0] = 1, EasingStyle [EasingStyle] = Linear, EasingDirection [EasingDirection] = InOut, RepeatCount [Integer ≥ 0] = , Reverses [Boolean] = false, DelayTime [Float ≥ 0] = 0``** » *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, using settings from `TweenInfo`.
 
-## InterpolateCamera
-**``Tweens [Array], Time [Number] = 1``** » *Interpolates the camera through steps as specified in ``Tweens``.  Time is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  ``Tweens`` is a table containing any the following:*
+### ~InterpolateCamera~
+**``Tweens [Array], Time [Float ≥ 0] = 1``** » *Interpolates the camera through steps as specified in ``Tweens``.  Time is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  ``Tweens`` is a table containing any the following:*
 * Sub-tables that contain the CFrame and duration data for each step
 * A CFrame value to which the camera will tween to with a default duration of ``Time``.
 
