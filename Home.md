@@ -62,9 +62,23 @@ AnimAPI.GetCharacterMetaclass(char).Humanoid.WalkSpeed = 127
 char.Humanoid.WalkSpeed = 127
 ```
 ## Tween
-**``Object [Instance], ToValue [Variant], Property [String], TweenInfo [TweenInfo]``** » *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, using settings from `TweenInfo`.
+**``Object [Instance or "Camera"], ToValue [Variant], Property [String], TweenInfo [TweenInfo]``** » *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, using settings from `TweenInfo`.
 
-**``Object [Instance], ToValue [Variant], Property [String], Time [Float ≥ 0] = 1, EasingStyle [EasingStyle] = Linear, EasingDirection [EasingDirection] = InOut, RepeatCount [Integer ≥ 0] = , Reverses [Boolean] = false, DelayTime [Float ≥ 0] = 0``** » *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, using settings from `TweenInfo`.
+**``Object [Instance or "Camera"], ToValue [Variant], Property [String], Time [Float ≥ 0] = 1, EasingStyle [EasingStyle] = Linear, EasingDirection [EasingDirection] = InOut, RepeatCount [Integer ≥ 0] = , Reverses [Boolean] = false, DelayTime [Float ≥ 0] = 0``** » *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, utilising properties from [TweenInfo](http://wiki.roblox.com/index.php?title=TweenInfo).
+
+If you intend on modifying multiple properties at once, you could call the function twice using different argument-groups like so.  Notice that some of the arguments were written differently (i.e. `EasingDirection`) between both calls.
+```lua
+AnimAPI.Tween{
+	Object = 'CAMERA',
+	Property = 'CFrame', ToValue = CFrame.new(0, 10, 0),
+	Time = 1, EasingDirection = 'InOut',
+}
+AnimAPI.Tween{
+	Object = 'camera',
+	Property = 'CFrame', ToValue = CFrame.new(10, 0, 0),
+	Time = 1, EasingDirection = Enum.EasingDirection.InOut,
+}
+```
 
 ### ~InterpolateCamera~
 **``Tweens [Array], Time [Float ≥ 0] = 1``** » *Interpolates the camera through steps as specified in ``Tweens``.  Time is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  ``Tweens`` is a table containing any the following:*
