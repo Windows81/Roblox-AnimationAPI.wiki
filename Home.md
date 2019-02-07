@@ -35,31 +35,11 @@ character.*
 
 **``Character [Character], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
 
-## IsID
-**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a valid integer greater than or equal to 1.*
-
-## IsAppearance
-**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in contains appearance information usable by the API.*
-
-## IsCharacter
-**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a character object usable by the API.*
-
 ## GetAppearance
 **``UserID [Long Integer ≥ 1]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
 
 ## SetPremadeState
 **``Character [Character], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
-
-## GetCharacterMetaclass
-**``{SINGLE ARGUMENT [Character]}``** » *Generates a metatable-based pseudo-class that allows for easier interfacing between the character's poperties.  The following snippets of code produce the same result:*
-```lua
-AnimAPI.GetCharacterMetaclass(char).WalkSpeed = 127
-```
-```lua
-AnimAPI.GetCharacterMetaclass(char).Humanoid.WalkSpeed = 127
-```
-```lua
-char.Humanoid.WalkSpeed = 127
 ```
 ## Tween
 **``Object [Instance or "Camera"], ToValue [Variant], Property [String], TweenInfo [TweenInfo]``** » *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, using settings from `TweenInfo`.
@@ -79,3 +59,26 @@ AnimAPI.Tween{
 	Time = 1, EasingDirection = Enum.EasingDirection.InOut,
 }
 ```
+
+## Miscellaneous Methods
+The following methods do not affect the scene in any way; most of them are solely meant for debugging purposes:
+
+## IsID
+**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a valid integer greater than or equal to 1.*
+
+## IsAppearance
+**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in contains appearance information usable by the API.*
+
+## IsCharacter
+**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a character object usable by the API.*
+
+## GetCharacterMetaobject
+**``{SINGLE ARGUMENT [Character]}``** » *Generates a metatable-based pseudo-object that allows for easier interfacing between the character's poperties.  The following snippets of code produce the same result:*
+```lua
+AnimAPI.GetCharacterMetaobject(char).WalkSpeed = 127
+```
+```lua
+AnimAPI.GetCharacterMetaobject(char).Humanoid.WalkSpeed = 127
+```
+```lua
+char.Humanoid.WalkSpeed = 127
