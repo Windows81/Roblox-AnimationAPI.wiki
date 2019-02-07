@@ -26,9 +26,9 @@ character.*
 **``{SINGLE ARGUMENT [Model]}``** » *Stops current action from ``PlayCharacterAnimation``.*
 
 ## GenerateCharacter
-**``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], UserID [Long Integer ≥ 1]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
+**``CFrame [CFrame] = CFrame.new(), Parent [Instance] = game.workspace, Rig ["R6" or "R15" or nil], UserID [Long Integer ≥ 1]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
 
-**``CFrame [CFrame] = CFrame.new(), Parent [Instance], Rig ["R6" or "R15"], Appearance [Model]``** » *Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
+**``CFrame [CFrame] = CFrame.new(), Parent [Instance] = game.workspace, Rig ["R6" or "R15" or nil], Appearance [Model]``** » *Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
 
 ## DressUpRig
 **``Character [Character], UserID [Long Integer ≥ 1]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
