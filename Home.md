@@ -72,6 +72,11 @@ AnimAPI.Tween{
 }
 ```
 
+## MoveCamera
+**``CFrame [CFrame], Focus [CFrame]``** » *Moves the camera's position to `CFrame`, looking towards `Focus`.*
+
+**``CFrame [CFrame]``** » *Moves the camera's position to `CFrame`, facing towards its LookVector.*
+
 ## Miscellaneous Methods
 The following methods do not affect the scene in any way; most of them are solely meant for debugging purposes:
 
