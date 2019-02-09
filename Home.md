@@ -12,15 +12,21 @@ local AnimAPI = _G.AnimationAPI
 # Methods
 All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayCharacterAnimation()` is valid, as `AnimAPI:PlayCharacterAnimation()` isn't.
 
-Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures).  For instance:
+Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures).  For instance, these two snippets are both valid calls to the same method:
 ```lua
 AnimAPI.GenerateCharacter{ UserID = 1630228 }
 ```
-and
 ```lua
 AnimAPI.GenerateCharacter{ Appearance = game.workspace.CharacteAppearance }
 ```
-both are valid calls to the same method.
+
+Also consider that Animation API automatically converts between similar types of objects (i.e. Vector3 and CFrame), so these two snippets will perform thesame task:
+```lua
+AnimAPI.Tween{ ToValue = CFrame.new(1, 2, 7), Object = game.workspace.Part, Property = 'CFrame' }
+```
+```lua
+AnimAPI.Tween{ ToValue = Vector3.new(1, 2, 7), Object = game.workspace.Part, Property = 'CFrame' }
+```
 
 ***
 
@@ -61,19 +67,19 @@ character.*
 If you intend on modifying multiple properties at once, you could call the function twice using different argument-groups like so.  Notice that some of the arguments were written differently (i.e. `EasingDirection`) between both calls.
 ```lua
 AnimAPI.Tween{
-	Object = 'CAMERA',
+	Object = game.workspace.Part,
 	Property = 'CFrame', ToValue = CFrame.new(0, 10, 0),
 	Time = 1, EasingDirection = 'InOut',
 }
 AnimAPI.Tween{
-	Object = 'camera',
-	Property = 'CFrame', ToValue = CFrame.new(10, 0, 0),
+	Object = game.workspace.Part,
+	Property = 'Orientation', ToValue = Vector3.new(10, 0, 0),
 	Time = 1, EasingDirection = Enum.EasingDirection.InOut,
 }
 ```
 
 ## MoveCamera
-**``CFrame [CFrame], Focus [CFrame]``** » *Moves the camera's position to `CFrame`, looking towards `Focus`.*
+**``CFrame [Vector3], LookAt [Vector3]``** » *Moves the camera's position to `CFrame`, looking towards `Focus`.*
 
 **``CFrame [CFrame]``** » *Moves the camera's position to `CFrame`, facing towards its LookVector.*
 
