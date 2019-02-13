@@ -22,10 +22,18 @@ AnimAPI.GenerateCharacter{ Appearance = game.workspace.CharacteAppearance }
 
 Also consider that Animation API automatically converts between similar types of objects (i.e. Vector3 and CFrame), so these two snippets will perform thesame task:
 ```lua
-AnimAPI.Tween{ ToValue = CFrame.new(1, 2, 7), Object = game.workspace.Part, Property = 'CFrame' }
+AnimAPI.Tween{
+	ToValue = CFrame.new(1, 2, 7),
+	Object = game.workspace.Part,
+	Property = 'CFrame'
+}
 ```
 ```lua
-AnimAPI.Tween{ ToValue = Vector3.new(1, 2, 7), Object = game.workspace.Part, Property = 'CFrame' }
+AnimAPI.Tween{
+	ToValue = Vector3.new(1, 2, 7),
+	Object = game.workspace.Part,
+	Property = 'CFrame'
+}
 ```
 
 ***
