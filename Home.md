@@ -10,7 +10,7 @@ local AnimAPI = _G.AnimationAPI
 ***
 
 # Methods
-All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayCharacterAnimation()` is valid, as `AnimAPI:PlayCharacterAnimation()` isn't.
+All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayAnimation()` is valid, as `AnimAPI:PlayAnimation()` isn't.
 
 Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures).  For instance, these two snippets are both valid calls to the same method:
 ```lua
@@ -38,7 +38,7 @@ AnimAPI.Tween{
 
 ***
 
-## PlayCharacterAnimation
+## PlayAnimation
 **``Character [Character], AnimName [String]``** » *Plays a named character animation (such as 'run' and 'climb') on said 
 character.*
 
@@ -46,8 +46,8 @@ character.*
 
 **``Character [Character], AnimID [Long Integer ≥ 1]``** » *Plays an animation from an ID on said character.*
 
-## StopCharacterAnimation
-**``{SINGLE ARGUMENT [Model]}``** » *Stops current action from ``PlayCharacterAnimation``.*
+## StopAnimation
+**``{SINGLE ARGUMENT [Model]}``** » *Stops current action from ``PlayAnimation``.*
 
 ## GenerateCharacter
 **``CFrame [CFrame] = CFrame.new(), Parent [Instance] = game.workspace, Rig [HumanoidRigType or nil], UserID [Long Integer ≥ 1]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
