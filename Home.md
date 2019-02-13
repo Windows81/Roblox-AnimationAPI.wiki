@@ -20,7 +20,7 @@ AnimAPI.GenerateCharacter{ UserID = 1630228 }
 AnimAPI.GenerateCharacter{ Appearance = game.workspace.CharacteAppearance }
 ```
 
-Also consider that Animation API automatically converts between similar types of objects (i.e. Vector3 and CFrame), so these two snippets will perform thesame task:
+Also consider that Animation API automatically converts between similar types of objects (i.e. Vector3 and CFrame), so these two snippets will perform the same task:
 ```lua
 AnimAPI.Tween{
 	ToValue = CFrame.new(1, 2, 7),
