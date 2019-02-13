@@ -87,7 +87,7 @@ AnimAPI.Tween{
 ```
 
 ## MoveCamera
-**``CFrame [Vector3], LookAt [Vector3]``** » *Moves the camera's position to `CFrame`, looking towards `Focus`.*
+**``CFrame [Vector3], LookAt [Vector3]``** » *Moves the camera's position to `CFrame`, looking towards `LookAt`.*
 
 **``CFrame [CFrame]``** » *Moves the camera's position to `CFrame`, facing towards its LookVector.*
 
