@@ -92,10 +92,10 @@ AnimAPI.Tween{
 **``CFrame [CFrame]``** » *Moves the camera's position to `CFrame`, facing towards its LookVector.*
 
 ## ShowGui
-**``Mode ["All", "Core", or "User"] = "All"``** » *Enables the screen GUI elements if they're not already shown.  Setting `Mode` to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the `Mode` to 'All' will affect GUI elements in both places.
+**``{SINGLE ARGUMENT ["All", "Core", or "User"] = "All"}``** » *Enables the screen GUI elements if they're not already shown.  Setting `Mode` to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the `Mode` to 'All' will affect GUI elements in both places.
 
 ## HideGui
-**``Mode ["All", "Core", or "User"] = "All"``** » *Disables the screen GUI elements if they're not already shown.  Setting `Mode` to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the `Mode` to 'All' will affect GUI elements in both places.
+**``{SINGLE ARGUMENT ["All", "Core", or "User"] = "All"}``** » *Disables the screen GUI elements if they're not already shown.  Setting `Mode` to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the `Mode` to 'All' will affect GUI elements in both places.
 
 # Miscellaneous Methods
 The following methods do not affect the scene in any way; most of them are solely meant for debugging purposes:
