@@ -20,7 +20,12 @@ To run this module on a script executor *(i.e. JJSploit, Synapse, RC7)*, insert 
 scr=game:GetObjects('rbxassetid://2723483316')[1]
 
 --Replaces the require function, yet avoids overriding the executor's environment.
-function newReq(o)local s='r=function()\n'..o.Source..'\nend'loadstring(s)local re=r()return re end
+function newReq(o)
+	local s='r=function()\n'..o.Source..'\nend'
+	loadstring(s)
+	local re=r()
+	return re
+end
 src=scr.Source:gsub('require%(','newReq('):gsub('script','scr')
 
 --Encapsulates the main module into a function.
@@ -31,6 +36,9 @@ lclSrc=scr.AnimLocal.Source
 	:match'%-%-{B}%-%-(.+)%-%-{F}%-%-'
 	:gsub('r%equire','newReq')
 loadstring(lclSrc..'\nfireClients=connect')
+
+--Loads the great API in.
+repeat f()until _G.AnimationAPI
 ```
 ***
 
