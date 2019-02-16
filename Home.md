@@ -1,11 +1,36 @@
 # Introduction
-**Animation API** is a comprehensive collection of Lua functions that allows one to easily manipulate camera and character controls in order to assist with machinema making.  This library has been designed to facilitate programmers to control everything in a scene without having to consult other APIs.  It can be installed as a plugin from the [Rōblox catalogue](https://www.roblox.com/catalog/2723483316/redirect) or inserted as a `Script` into either the game's `Workspace` or `ServerScriptService` services (server-side).  All the public functions that this API uses are stored in ``_G.AnimationAPI``; note that the library isn't loaded immediately, so make sure to execute the following code before a script accesses the API:
+**AnimationAPI** is a comprehensive collection of Lua functions that allows one to easily manipulate camera and character controls in order to assist with machinema making; it could effectively turn any game's workspace into a filming backdrop, whilst utilising a familiar Lua environment to automate each action of the scene.  Animation API is designed to be utilised in multiple ways:
+1. As a plugin from the [Rōblox catalogue](https://www.roblox.com/catalog/2723483316/redirect).
+2. Placed into either the game's `Workspace` or `ServerScriptService`, so that server scripts may interact with it.
+3. Injected into the Rōblox game client using a script-executor *(i.e. JJSploit or Synapse X)*.
+4. Added into `StarterPlayerScripts`, so that each client would run their instance of AnimationAPI independently.
+
+All the public functions that this API uses are stored in ``_G.AnimationAPI``; note that the library isn't loaded immediately, so make sure to execute the following code before a script accesses the API:
 ```lua
 while not _G.AnimationAPI do wait() end
 ```
 It is recommended that you assign a script-local variable to the library once it has finished loading, preferably one that is distinctive from other variables in code.
 ```lua
 local AnimAPI = _G.AnimationAPI
+```
+
+To run this module on a script executor *(i.e. JJSploit, Synapse, RC7)*, insert the following code into the Lua console:
+```lua
+--Loads the published plugin object.
+scr=game:GetObjects('rbxassetid://2723483316')[1]
+
+--Replaces the require function, yet avoids overriding the executor's environment.
+function newReq(o)local s='r=function()\n'..o.Source..'\nend'loadstring(s)local re=r()return re end
+src=scr.Source:gsub('require%(','newReq('):gsub('script','scr')
+
+--Encapsulates the main module into a function.
+loadstring('f=function()\n'..src..'\nend f()')
+
+--Connects the local aspects of the code.
+lclSrc=scr.AnimLocal.Source
+	:match'%-%-{B}%-%-(.+)%-%-{F}%-%-'
+	:gsub('r%equire','newReq')
+loadstring(lclSrc..'\nfireClients=connect')
 ```
 ***
 
@@ -39,36 +64,101 @@ AnimAPI.Tween{
 ***
 
 ## PlayAnimation
-**``Character [Character], AnimName [String]``** » *Plays a named character animation (such as 'run' and 'climb') on said 
+Name|Type
+:-:|:-
+`Character`|Character
+`AnimName`|String
+
+*Plays a named character animation (such as 'run' and 'climb') on said 
 character.*
 
-**``Character [Character], AnimSequence [KeyframeSequence]``** » *Plays a KeyframeSequence on said character.  **This option is only available in Studio.***
+Name|Type
+:-:|:-
+`Character`|Character
+`AnimSequence`|KeyframeSequence
 
-**``Character [Character], AnimID [Long Integer ≥ 1]``** » *Plays an animation from an ID on said character.*
+*Plays a KeyframeSequence on said character.  **This option is only available in Studio.***
+
+Name|Type
+:-:|:-
+`Character`|Character
+`AnimID`|Long Integer ≥ 1
+
+*Plays an animation from an ID on said character.*
 
 ## StopAnimation
-**``{SINGLE ARGUMENT [Model]}``** » *Stops current action from ``PlayAnimation``.*
+*Single argument with type* `Model`.
+
+*Stops current action from ``PlayAnimation``.*
 
 ## GenerateCharacter
-**``CFrame [CFrame] = CFrame.new(), Parent [Instance] = game.workspace, Rig [HumanoidRigType or nil], UserID [Long Integer ≥ 1]``** » *Generates a character with a given rig type from a specified Rōblox user's appearance.*
+Name|Type|Default 
+:-:|:-|-
+`CFrame`|CFrame|*CFrame.new()*
+`Parent`|Instance|*game.workspace*
+`Rig`|HumanoidRigType|*nil*
+`UserID`|Long Integer ≥ 1
 
-**``CFrame [CFrame] = CFrame.new(), Parent [Instance] = game.workspace, Rig [HumanoidRigType or nil], Appearance [Model]``** » *Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
+*Generates a character with a given rig type from a specified Rōblox user's appearance.*
+
+Name|Type|Default 
+:-:|:-|-
+`CFrame`|CFrame|*CFrame.new()*
+`Parent`|Instance|*game.workspace*
+`Rig`|HumanoidRigType|*nil*
+`Appearance`|Model
+
+*Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
 
 ## DressUpRig
-**``Character [Character], UserID [Long Integer ≥ 1]``** » *'Dresses up' an empty rig with a specified Rōblox user's appearance.*
+Name|Type
+:-:|:-
+`Character`|Character
+`UserID`|Long Integer ≥ 1
 
-**``Character [Character], Appearance [Model]``** » *'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
+*'Dresses up' an empty rig with a specified Rōblox user's appearance.*
+
+Name|Type
+:-:|:-
+`Character`|Character
+`Appearance`|Model
+
+*'Dresses up' an empty rig from a model that contains appearance information (preferably generated from ``AnimAPI.GetAppearance()``).*
 
 ## GetAppearance
-**``UserID [Long Integer ≥ 1]``** » *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
+*Single argument with type* `Long Integer ≥ 1`.
+
+*Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
 
 ## SetPremadeState
-**``Character [Character], State [HumanoidStateType or nil]``** » *Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
+Name|Type|Default 
+:-:|:-|-
+`Character`|Character
+`State`|HumanoidStateType|*nil*
+
+*Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
 
 ## Tween
-**``Object [Instance or "Camera"], ToValue [Variant], Property [String], TweenInfo [TweenInfo]``** » *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, using settings from `TweenInfo`.*
+Name|Type
+:-:|:-
+`Object`|Instance
+`ToValue`|Whatever
+`Property`|String
+`TweenInfo`|TweenInfo
 
-**``Object [Instance or "Camera"], ToValue [Variant], Property [String], Time [Float ≥ 0] = 1, EasingStyle [EasingStyle] = Linear, EasingDirection [EasingDirection] = InOut, RepeatCount [Integer ≥ 0] = 0, Reverses [Boolean] = false, DelayTime [Float ≥ 0] = 0``**
+*Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, using settings from `TweenInfo`.*
+
+Name|Type|Default 
+:-:|:-|-
+`Object`|Instance
+`ToValue`|Variant
+`Property`|String
+`TweenInfo`|Decimal ≥ 0|*1*
+`EasingStyle`|EasingStyle|*Linear*
+`EasingDirection`|EasingDirection|*InOut*
+`RepeatCount`|Integer ≥ 0|*0*
+`Reverses`|Boolean|*false*
+`DelayTime`|Decimal ≥ 0|*0*
 
 *Gradually adjusts the value of the `Object`'s property whose index is `Property` to `ToValue`, utilising properties from [TweenInfo](http://wiki.roblox.com/index.php?title=TweenInfo).*
 
@@ -87,30 +177,57 @@ AnimAPI.Tween{
 ```
 
 ## MoveCamera
-**``CFrame [Vector3], LookAt [Vector3]``** » *Moves the camera's position to `CFrame`, looking towards `LookAt`.*
+Name|Type
+:-:|:-
+`CFrame`|Vector3
+`LookAt`|Vector3
 
-**``CFrame [CFrame]``** » *Moves the camera's position to `CFrame`, facing towards its LookVector.*
+*Moves the camera's position to `CFrame`, looking towards `LookAt`.*
+
+Name|Type
+:-:|:-
+`CFrame`|CFrame
+
+*Moves the camera's position to `CFrame`, facing towards its LookVector.*
 
 ## ShowGui
-**``{SINGLE ARGUMENT ["All", "Core", or "User"] = "All"}``** » *Enables the screen GUI elements if they're not already shown.  Setting `Mode` to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the `Mode` to 'All' will affect GUI elements in both places.
+Single argument: either `"All"` *(default)*, `"Core"`, or `"User"`.
+
+*Enables the screen GUI elements if they're not already shown.  Setting the argument to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the argument to 'All' will affect GUI elements in both places.*
 
 ## HideGui
-**``{SINGLE ARGUMENT ["All", "Core", or "User"] = "All"}``** » *Disables the screen GUI elements if they're not already shown.  Setting `Mode` to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the `Mode` to 'All' will affect GUI elements in both places.
+Single argument: either `"All"` *(default)*, `"Core"`, or `"User"`.
+
+*Disables the screen GUI elements if they're not already shown.  Setting the argument to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the the argument to 'All' will affect GUI elements in both places.*
+
+## HideCharacters
+Single argument: either `"All"` *(default)*, `"Self"`, or `"Others"`.
+
+*Makes playing characters invisible to the scene.  *Note that this method is only intended for online games, where multiple players occupy the same server.*  Setting the the argument to 'Self' will affect the local player's character, whilst setting ti to 'Others' will affect every character **except** for the local player's.  Setting the the argument to 'All' will affect all characters in the game.*
+
 
 # Miscellaneous Methods
 The following methods do not affect the scene in any way; most of them are solely meant for debugging purposes:
 
 ### IsID
-**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a valid integer greater than or equal to 1.*
+Single argument of whatever type.
+
+*Returns ``true`` if the object passed in is a valid integer greater than or equal to 1.*
 
 ### IsAppearance
-**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in contains character-appearance information usable by the API.*
+Single argument of whatever type.
+
+*Returns ``true`` if the object passed in contains character-appearance information usable by the API.*
 
 ### IsCharacter
-**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in is a character model.*
+Single argument of whatever type.
+
+*Returns ``true`` if the object passed in is a character model.*
 
 ### GetCharacterMetaobject
-**``{SINGLE ARGUMENT [Character]}``** » *Generates a metatable-based pseudo-object that allows for easier interfacing between the character's poperties.  The following snippets of code produce the same result:*
+Single argument with type *Model*.
+
+*Generates a metatable-based pseudo-object that allows for easier interfacing between the character's poperties.  The following snippets of code produce the same result:*
 ```lua
 AnimAPI.GetCharacterMetaobject(char).WalkSpeed = 127
 ```
@@ -122,7 +239,9 @@ char.Humanoid.WalkSpeed = 127
 ```
 
 ### IsCharacterMetaobject
-**``{SINGLE ARGUMENT} [object]``** » *Returns ``true`` if the object passed in has been generated by `GetCharacterMetaobject`.*
+*Single argument with whatever type.*
+
+*Returns ``true`` if the object passed in has been generated by `GetCharacterMetaobject`.*
 
 ### GetTweenInfo
 **``Time [Float ≥ 0] = 1, EasingStyle [EasingStyle] = Linear, EasingDirection [EasingDirection] = InOut, RepeatCount [Integer ≥ 0] = 0, Reverses [Boolean] = false, DelayTime [Float ≥ 0] = 0``**
@@ -130,4 +249,6 @@ char.Humanoid.WalkSpeed = 127
 *Generates a [TweenInfo](http://wiki.roblox.com/index.php?title=TweenInfo) object from the provided arguments.*
 
 ### ExtractTweenInfo
-**``{SINGLE ARGUMENT} [TweenInfo]``** » *Converts the [TweenInfo](http://wiki.roblox.com/index.php?title=TweenInfo) to a table, so that it may be reprocessed in `GetTweenInfo`.*
+*Single argument with whatever type.*
+
+*Converts the [TweenInfo](http://wiki.roblox.com/index.php?title=TweenInfo) to a table, so that it may be reprocessed in `GetTweenInfo`.*
