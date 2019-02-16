@@ -208,10 +208,15 @@ Single argument: either `"All"` *(default)*, `"Core"`, or `"User"`.
 
 *Disables the screen GUI elements if they're not already shown.  Setting the argument to 'Core' will affect elements in the `CoreGui` service, whilst doing so to 'User' will affect elements in the `PlayerGui`.  Setting the the argument to 'All' will affect GUI elements in both places.*
 
+## ShowCharacters
+Single argument: either `"All"` *(default)*, `"Self"`, or `"Others"`.
+
+*Shows playing characters that have been hidden.  *Note that this method is only intended for online games, where multiple players occupy the same server.*  Setting the the argument to 'Self' will affect the local player's character, whilst setting ti to 'Others' will affect every character **except** for the local player's.  Setting the the argument to 'All' will affect all characters in the game.*
+
 ## HideCharacters
 Single argument: either `"All"` *(default)*, `"Self"`, or `"Others"`.
 
-*Makes playing characters invisible to the scene.  *Note that this method is only intended for online games, where multiple players occupy the same server.*  Setting the the argument to 'Self' will affect the local player's character, whilst setting ti to 'Others' will affect every character **except** for the local player's.  Setting the the argument to 'All' will affect all characters in the game.*
+*Hides playing characters from the workspace.  *Note that this method is only intended for online games, where multiple players occupy the same server.*  Setting the the argument to 'Self' will affect the local player's character, whilst setting ti to 'Others' will affect every character **except** for the local player's.  Setting the the argument to 'All' will affect all characters in the game.*
 
 
 # Miscellaneous Methods
