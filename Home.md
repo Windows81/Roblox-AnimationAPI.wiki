@@ -291,6 +291,6 @@ Name|Type|Default
 *Generates a [TweenInfo](http://wiki.roblox.com/index.php?title=TweenInfo) object from the provided arguments.*
 
 ### ExtractTweenInfo
-*Single argument with whatever type.*
+*Single argument with type* `TweenInfo`.
 
 *Converts the [TweenInfo](http://wiki.roblox.com/index.php?title=TweenInfo) to a table, so that it may be reprocessed in `GetTweenInfo`.*
