@@ -199,7 +199,7 @@ Name|Type
 :-:|:-
 `CFrame`|CFrame
 
-*Moves the camera's position to `CFrame`, facing towards its LookVector.*
+*Moves the camera's position to `CFrame`, facing towards its relative Z axis (LookVector).*
 
 ## ShowGui
 Single argument: either `"All"` *(default)*, `"Core"`, or `"User"`.
@@ -253,37 +253,6 @@ AnimAPI.InterpolateCamera{ Time = 2.7,
 }
 ```
 
-## GetInterpolationDuration
-Name|Type|Default 
-:-:|:-|-
-`Time`|Decimal ≥ 0
-`Stops`|CFrame[]
-
-*Determines the number of seconds it will take for `InterpolateCamera` to complete its actions given the same arguments.  The returned value is directly proportional to the total distance between the CFrame values as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera should take by default to move on to the next spot.*
-
-Name|Type|Default 
-:-:|:-|-
-`Speed`|Decimal > 0
-`Stops`|CFrame[]
-
-*Determines the number of seconds it will take for `InterpolateCamera` to complete its actions given the same arguments.  The returned value is proportional to the total distance between the CFrame values as specified in `Stops`.  `Speed` is a positive number which specifies how many studs per second *on average* the camera should take by default to move on to the next spot.*
-
-Hence, the following code will print a statement once the camera is finished moving:
-```lua
-local t = {
-	Time = 2.7,
-	Stops = {
-		CFrame.new(2, 0, 7),
-		CFrame.new(2, 1, 5.3),
-		CFrame.new(6, 1, 4),
-	},
-}
-local d = AnimAPI.GetInterpolationDuration(t)
-AnimAPI.InterpolateCamera(t)
-wait(d)
-print("Interpolation Complete.")
-```
-
 # Miscellaneous Methods
 The following methods do not affect the scene in any way; most of them are solely meant for debugging purposes:
 
@@ -323,7 +292,6 @@ char.Humanoid.WalkSpeed = 127
 
 ### GetTweenInfo
 
-
 Name|Type|Default 
 :-:|:-|-
 `Time`|Decimal ≥ 0|*1*
@@ -339,3 +307,34 @@ Name|Type|Default
 *Single argument with type* `TweenInfo`.
 
 *Converts the [TweenInfo](http://wiki.roblox.com/index.php?title=TweenInfo) to a table, so that it may be reprocessed in `GetTweenInfo`.*
+
+### GetInterpolationDuration
+Name|Type
+:-:|:-
+`Time`|Decimal ≥ 0
+`Stops`|CFrame[]
+
+*Determines the number of seconds it will take for `InterpolateCamera` to complete its actions given the same arguments.  The returned value is directly proportional to the total distance between the CFrame values as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera should take by default to move on to the next spot.*
+
+Name|Type
+:-:|:-
+`Speed`|Decimal > 0
+`Stops`|CFrame[]
+
+*Determines the number of seconds it will take for `InterpolateCamera` to complete its actions given the same arguments.  The returned value is proportional to the total distance between the CFrame values as specified in `Stops`.  `Speed` is a positive number which specifies how many studs per second *on average* the camera should take by default to move on to the next spot.*
+
+Hence, the following code will print a statement once the camera is finished moving:
+```lua
+local t = {
+	Time = 2.7,
+	Stops = {
+		CFrame.new(2, 0, 7),
+		CFrame.new(2, 1, 5.3),
+		CFrame.new(6, 1, 4),
+	},
+}
+local d = AnimAPI.GetInterpolationDuration(t)
+AnimAPI.InterpolateCamera(t)
+wait(d)
+print("Interpolation Complete.")
+```
