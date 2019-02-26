@@ -228,7 +228,7 @@ Name|Type|Default
 `Stops`|CFrame[]
 `Continuous`|Boolean|true
 
-*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  `Stops` is a table containing any the following:*
+*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  `Stops` is a table containing **at least three** of any the following:*
 * Sub-tables that contain the CFrame and duration data for each step
 * A CFrame value to which the camera will tween to with a default duration of `Time`.
 
@@ -238,11 +238,11 @@ Name|Type|Default
 `Stops`|CFrame[]
 `Continuous`|Boolean|true
 
-*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  *Since the follows a Bézier-esque path, the actual speed may vary heavily.*  `Stops` is a table containing any the following:*
+*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  *Since the follows a Bézier-esque path, the actual speed may vary heavily.*  `Stops` is a table containing **at least three** of any the following:*
 * Sub-tables that contain the CFrame and duration data for each step
 * A CFrame value to which the camera will tween to with a default duration of `Time`.
 
-Additionally, `InterpolateCamera` supports the following parameter structure:
+Therefore, `InterpolateCamera` supports the following parameter structure:
 ```lua
 AnimAPI.InterpolateCamera{ Time = 2.7,
 	Stops = {
