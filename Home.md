@@ -225,24 +225,24 @@ Single argument: either `"All"` *(default)*, `"Self"`, or `"Others"`.
 Name|Type|Default 
 :-:|:-|-
 `Time`|Decimal ≥ 0
-`Stops`|Vector3
+`Stops`|CFrame[]
 `Continuous`|Boolean|true
 
-*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot. `Stops` is a table containing any the following:*
+*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  `Stops` is a table containing any the following:*
 * Sub-tables that contain the CFrame and duration data for each step
 * A CFrame value to which the camera will tween to with a default duration of `Time`.
 
 Name|Type|Default 
 :-:|:-|-
 `Speed`|Decimal > 0
-`Stops`|Vector3
+`Stops`|CFrame[]
 `Continuous`|Boolean|true
 
-*Interpolates the camera through steps as specified in `Stops`.  `Speed` is a positive number which specifies how many studs per second *on average* the camera takes by default to move on to the next spot.  *Since the camera moves on a Bézier-esque path, the actual speed may vary heavily.*  `Stops` is a table containing any the following:*
+*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  *Since the follows a Bézier-esque path, the actual speed may vary heavily.*  `Stops` is a table containing any the following:*
 * Sub-tables that contain the CFrame and duration data for each step
 * A CFrame value to which the camera will tween to with a default duration of `Time`.
 
-For clarification, this method can be formatted as:
+Additionally, `InterpolateCamera` supports the following parameter structure:
 ```lua
 AnimAPI.InterpolateCamera{ Time = 2.7,
 	Stops = {
@@ -251,7 +251,37 @@ AnimAPI.InterpolateCamera{ Time = 2.7,
 		CFrame.new(2, 0, 7), -- Automatically sets the duration to 2.7 seconds.
 	}
 }
+```
 
+## GetInterpolationDuration
+Name|Type|Default 
+:-:|:-|-
+`Time`|Decimal ≥ 0
+`Stops`|CFrame[]
+
+*Determines the number of seconds it will take for `InterpolateCamera` to complete its actions given the same arguments.  The returned value is directly proportional to the total distance between the CFrame values as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera should take by default to move on to the next spot.*
+
+Name|Type|Default 
+:-:|:-|-
+`Speed`|Decimal > 0
+`Stops`|CFrame[]
+
+*Determines the number of seconds it will take for `InterpolateCamera` to complete its actions given the same arguments.  The returned value is proportional to the total distance between the CFrame values as specified in `Stops`.  `Speed` is a positive number which specifies how many studs per second *on average* the camera should take by default to move on to the next spot.*
+
+Hence, the following code will print a statement once the camera is finished moving:
+```lua
+local t = {
+	Time = 2.7,
+	Stops = {
+		CFrame.new(2, 0, 7),
+		CFrame.new(2, 1, 5.3),
+		CFrame.new(6, 1, 4),
+	},
+}
+local d = AnimAPI.GetInterpolationDuration(t)
+AnimAPI.InterpolateCamera(t)
+wait(d)
+print("Interpolation Complete.")
 ```
 
 # Miscellaneous Methods
