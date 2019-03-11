@@ -27,7 +27,10 @@ spawn(function()
 		local re=r()
 		return re
 	end
-	src=scr.Source:gsub('require%(','newReq('):gsub('script','scr')
+	src=scr.Source
+		:gsub('script','scr')
+		:match'%-%-{B}%-%-(.+)%-%-{F}%-%-'
+		:gsub('require%(','newReq(')
 	
 	--Encapsulates the main module into a function.
 	loadstring('f=function()\n'..src..'\nend f()')
