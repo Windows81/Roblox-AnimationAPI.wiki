@@ -233,7 +233,7 @@ Single argument: either `"All"` *(default)*, `"Self"`, or `"Others"`.
 Name|Type|Default 
 :-:|:-|-
 `Time`|Decimal ≥ 0
-`Stops`|CFrame[]
+`Stops`|Table of CFrame
 `Continuous`|Boolean|true
 
 *Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  `Stops` is a table containing **at least three** of any the following:*
@@ -243,7 +243,7 @@ Name|Type|Default
 Name|Type|Default 
 :-:|:-|-
 `Speed`|Decimal > 0
-`Stops`|CFrame[]
+`Stops`|Table of CFrame
 `Continuous`|Boolean|true
 
 *Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  *Since the follows a Bézier-esque path, the actual speed may vary heavily.*  `Stops` is a table containing **at least three** of any the following:*
@@ -260,6 +260,29 @@ AnimAPI.InterpolateCamera{ Time = 2.7,
 	}
 }
 ```
+
+## WalkTo
+
+Name|Type|Default 
+:-:|:-|-
+`Character`|Character
+`Target`|Vector3
+`Start`|Vector3|*current location*
+`TeleportToStart`|Boolean|true
+`Pathfind`|Boolean|true
+
+*Makes `Character` walk from `Start` to `Target`.  If `Pathfind` is set to `true`, then the character will follow a computed path to `Target`.  Otherwise, it will follow a straight course.  If `TeleportToStart` is set to `true`, the character will automatically teleport to `Start` then follow its course.*
+
+Name|Type|Default 
+:-:|:-|-
+`Character`|Character
+`Locations`|Table of PathWaypoint
+`Start`|Vector3|*current location*
+`TeleportToStart`|Boolean|true
+
+*Makes `Character` follow a trail originating from `Start`, walking to each element of `Locations` in order.  If `TeleportToStart` is set to `true`, the character will automatically teleport to `Start` then follow its course.*
+
+***
 
 # Miscellaneous Methods
 The following methods do not affect the scene in any way; most of them are solely meant for debugging purposes:
@@ -320,14 +343,14 @@ Name|Type|Default
 Name|Type
 :-:|:-
 `Time`|Decimal ≥ 0
-`Stops`|CFrame[]
+`Stops`|Table of CFrame
 
 *Determines the number of seconds it will take for `InterpolateCamera` to complete its actions given the same arguments.  The returned value is directly proportional to the total distance between the CFrame values as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera should take by default to move on to the next spot.*
 
 Name|Type
 :-:|:-
 `Speed`|Decimal > 0
-`Stops`|CFrame[]
+`Stops`|Table of CFrame
 
 *Determines the number of seconds it will take for `InterpolateCamera` to complete its actions given the same arguments.  The returned value is proportional to the total distance between the CFrame values as specified in `Stops`.  `Speed` is a positive number which specifies how many studs per second *on average* the camera should take by default to move on to the next spot.*
 
