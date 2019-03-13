@@ -101,7 +101,7 @@ Name|Type
 *Plays an animation from an ID on said character.*
 
 ## StopAnimation
-*Single argument with type* `Model`.
+*Single argument with type* `Character`.
 
 *Stops current action from ``PlayAnimation``.*
 
@@ -144,13 +144,18 @@ Name|Type
 
 *Retrieves model containing the assets which the player is wearing, that can be used as an ``Appearance`` parameter in some methods.*
 
-## SetPremadeState
-Name|Type|Default 
-:-:|:-|-
+## SetHumanoidState
+Name|Type
+:-:|:-
 `Character`|Character
-`State`|HumanoidStateType|*nil*
+`State`|HumanoidStateType
 
-*Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  If `State` is set to `nil`, all states will be re-enabled.  Setting the `State` to `None` will however disable all states.*
+*Utilises Rōblox's ChangeState API to force-set the Humanoid's state.  Setting the `State` to `None` will however disable all states.*
+
+## UnsetHumanoidState
+*Single argument with type* `Character`.
+
+*Re-enables all states in the Humanoid; this function does the opposite of `SetHumanoidState`.
 
 ## Tween
 Name|Type
