@@ -2,7 +2,7 @@
 **AnimationAPI** is a comprehensive collection of Lua functions that allows one to easily manipulate camera and character controls in order to assist with machinema making; it could effectively turn any game's workspace into a filming backdrop, whilst utilising a familiar Lua environment to automate each action of the scene.  Animation API is designed to be utilised in multiple ways:
 1. As a plugin from the [Rōblox catalogue](https://www.roblox.com/catalog/2723483316/redirect).
 2. Placed into either the game's `Workspace` or `ServerScriptService`, so that server scripts may interact with it.
-3. Injected into the Rōblox game client using a script-executor.
+3. Injected into the Rōblox game client using a [script executor](https://www.bing.com/search?q=script+executor+roblox&PC=U316&FORM=CHROMN).
 4. Added into `StarterPlayerScripts`, so that each client would run their instance of AnimationAPI independently.
 
 All the public functions that this API uses are stored in ``_G.AnimationAPI``; note that the library isn't loaded immediately, so make sure to execute the following code before a script accesses the API:
