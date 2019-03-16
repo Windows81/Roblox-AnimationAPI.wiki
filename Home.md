@@ -155,7 +155,7 @@ Name|Type
 ## UnsetHumanoidState
 *Single argument with type* `Character`.
 
-*Re-enables all states in the Humanoid; this function does the opposite of `SetHumanoidState`.*
+*Re-enables all states in the Humanoid; this function does essentially the inverse of `SetHumanoidState`.*
 
 ## Tween
 Name|Type
