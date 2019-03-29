@@ -49,7 +49,7 @@ repeat f()until _G.AnimationAPI
 ***
 
 # Methods
-All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayAnimation()` is valid, as `AnimAPI:PlayAnimation()` isn't.
+All functions are asynchronous and throw unhandled exceptions when either an action is not possible or when any of the arguments to a given method are either invalid or missing for its signatures.  Likewise, every API function is accessed through a dot rather than through a colon: `AnimAPI.PlayCharAnimation()` is valid, as `AnimAPI:PlayCharAnimation()` isn't.
 
 Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures).  For instance, these two snippets are both valid calls to the same method:
 ```lua
@@ -77,7 +77,7 @@ AnimAPI.Tween{
 
 ***
 
-## PlayAnimation
+## PlayCharAnimation
 Name|Type
 :-:|:-
 `Character`|Character
@@ -100,10 +100,10 @@ Name|Type
 
 *Plays an animation from an ID on said character.*
 
-## StopAnimation
+## StopCharAnimation
 *Single argument with type* `Character`.
 
-*Stops current action from ``PlayAnimation``.*
+*Halts `Character`'s animation, as triggered from ``PlayCharAnimation``.*
 
 ## GenerateCharacter
 Name|Type|Default 
