@@ -236,8 +236,8 @@ Name|Type|Default
 `Stops`|Table of CFrame
 `Continuous`|Boolean|true
 
-*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  `Stops` is a table containing **at least three** of any the following:*
-* Sub-tables that contain the CFrame and duration data for each step
+*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  If `Continuous` is true, the interpolation will not pause at each `Stop`.  `Stops` is a table containing **at least three** of any the following:*
+* Sub-tables that contain the CFrame or Vector3 and duration data for each step
 * A CFrame value to which the camera will tween to with a default duration of `Time`.
 
 Name|Type|Default 
@@ -246,8 +246,8 @@ Name|Type|Default
 `Stops`|Table of CFrame
 `Continuous`|Boolean|true
 
-*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  *Since the follows a Bézier-esque path, the actual speed may vary heavily.*  `Stops` is a table containing **at least three** of any the following:*
-* Sub-tables that contain the CFrame and duration data for each step
+*Interpolates the camera through steps as specified in `Stops`.  `Time` is a positive number in seconds which specifies how long the camera takes by default to move on to the next spot.  If `Continuous` is true, the interpolation will not pause at each `Stop`.  Since the interpolation follows a Bézier-esque path, the actual speed may vary heavily.*  `Stops` is a table containing **at least three** of any the following:*
+* Sub-tables that contain the CFrame or Vector3 and duration data for each step
 * A CFrame value to which the camera will tween to with a default duration of `Time`.
 
 Therefore, `InterpolateCamera` supports the following parameter structure:
