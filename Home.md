@@ -56,7 +56,7 @@ Most methods receive named arguments encapsulated into a table, so that the orde
 AnimAPI.GenerateCharacter{ UserID = 1630228 }
 ```
 ```lua
-AnimAPI.GenerateCharacter{ Appearance = game.workspace.CharacteAppearance }
+AnimAPI.GenerateCharacter{ Appearance = game.workspace.CharacterAppearance }
 ```
 
 Also consider that Animation API automatically converts between similar types of objects (i.e. Vector3 and CFrame), so these two snippets will perform the same task:
