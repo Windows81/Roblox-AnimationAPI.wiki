@@ -110,19 +110,19 @@ Name|Type|Default
 :-:|:-|-
 `CFrame`|CFrame|*CFrame.new()*
 `Parent`|Instance|*game.workspace*
-`Rig`|HumanoidRigType|*nil*
+`Rig`|HumanoidRigType
 `UserID`|Long Integer ≥ 1
 
-*Generates a character with a given rig type from a specified Rōblox user's appearance.*
+*Generates a character with a given rig type `Rig` from a specified Rōblox user's appearance.  If `Rig` is not passed in, the method will throw an error.*
 
 Name|Type|Default 
 :-:|:-|-
 `CFrame`|CFrame|*CFrame.new()*
 `Parent`|Instance|*game.workspace*
-`Rig`|HumanoidRigType|*nil*
+`Rig`|HumanoidRigType
 `Appearance`|Model
 
-*Generates a character with a given rig type from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).*
+*Generates a character with a given rig type `Rig` from a model that contains appearance information  (preferably generated from ``AnimAPI.GetAppearance()``).  If `Rig` is not passed in, the method will throw an error.*
 
 ## DressUpRig
 Name|Type
