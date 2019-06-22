@@ -195,13 +195,22 @@ AnimAPI.Tween{
 }
 ```
 
+This method is compatible with the camera object, so running the following code will move the `CurrentCamera` object on each client to the origin:
+```lua
+AnimAPI.Tween{
+	Object = 'Camera',
+	Property = 'CFrame',
+	ToValue = Vector3.new(),
+}
+```
+
 ## MoveCamera
 Name|Type
 :-:|:-
 `CFrame`|Vector3
 `LookAt`|Vector3
 
-*Moves the camera's position to `CFrame`, looking towards `LookAt`.*
+*Instantaneously sets the camera's position to `CFrame`, looking towards `LookAt`.  This method is not a substitute for `Tween`.*
 
 Name|Type
 :-:|:-
