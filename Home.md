@@ -210,13 +210,21 @@ Name|Type
 `CFrame`|Vector3
 `LookAt`|Vector3
 
-*Instantaneously sets the camera's position to `CFrame`, looking towards `LookAt`.  This method is not a substitute for `Tween`.*
+*Instantaneously positions all the active clients' current cameras to `CFrame`, looking towards `LookAt`.  This method automatically sets `CameraType` to `Scriptable`.  This method is not a substitute for `Tween`.*
 
 Name|Type
 :-:|:-
 `CFrame`|CFrame
 
 *Moves the camera's position to `CFrame`, facing towards its relative Z axis (LookVector).*
+
+## SetCameraProperty
+Name|Type|Default 
+:-:|:-|-
+`ToValue`|Variant
+`Property`|String
+
+*Sets a value to a property on all the active clients' current cameras.  When `Property` is set to `CFrame`, this method is similar to `MoveCamera`, but it doesn't automatically set `CameraType` to `Scriptable`.*
 
 ## ShowGui
 Single argument: either `"All"` *(default)*, `"Core"`, or `"User"`.
