@@ -1,9 +1,8 @@
 # Introduction
 **AnimationAPI** is a comprehensive collection of Lua functions that allows one to easily manipulate camera and character controls in order to assist with machinema making; it could effectively turn any game's workspace into a filming backdrop, whilst utilising a familiar Lua environment to automate each action of the scene.  Animation API is designed to be utilised in multiple ways:
-1. As a plugin from the [Rōblox catalogue](https://www.roblox.com/catalog/2723483316/redirect).
-2. Placed into either the game's `Workspace` or `ServerScriptService`, so that server scripts may interact with it.
-3. Injected into the Rōblox game client using a [script executor](https://www.bing.com/search?q=script+executor+roblox&PC=U316&FORM=CHROMN).
-4. Added into `StarterPlayerScripts`, so that each client would run their instance of AnimationAPI independently.
+1. Placed into either the game's `Workspace` or `ServerScriptService`, so that server scripts may interact with it.
+1. Added into `StarterPlayerScripts`, so that each client would run their own instance of AnimationAPI.
+1. Inserted into `ReplicatedStorage`, so that both the client and server could run AnimationAPI independently.
 
 All the public functions that this API uses are stored in ``_G.AnimationAPI``; note that the library isn't loaded immediately, so make sure to execute the following code before a script accesses the API:
 ```lua
@@ -14,35 +13,7 @@ It is recommended that you assign a script-local variable to the library once it
 local AnimAPI = _G.AnimationAPI
 ```
 
-To run this module on a script executor *(i.e. JJSploit, Synapse, RC7)*, insert the following code into the Lua console:
-```lua
-spawn(function()
-	--Loads the published plugin object.
-	scr=game:GetObjects('rbxassetid://2723483316')[1]
-	
-	--Replaces the require function, yet avoids overriding the executor's environment.
-	function newReq(o)
-		local s='r=function()\n'..o.Source..'\nend'
-		loadstring(s)
-		local re=r()
-		return re
-	end
-	src=scr.Source
-		:gsub('script','scr')
-		:match'%-%-{B}%-%-(.+)%-%-{F}%-%-'
-		:gsub('require%(','newReq(')
-	
-	--Encapsulates the main module into a function.
-	loadstring('f=function()\n'..src..'\nend f()')
-	
-	--Connects the local aspects of the code.
-	lclSrc=scr.AnimLocal.Source
-		:match'%-%-{B}%-%-(.+)%-%-{F}%-%-'
-		:gsub('r%equire','newReq')
-	loadstring(lclSrc..'\nfireClients=connect')
-end)
-
---Loads the great API in.
+--Loads the API in.
 while not f do wait(1) end
 repeat f()until _G.AnimationAPI
 ```
@@ -53,10 +24,10 @@ All functions are asynchronous and throw unhandled exceptions when either an act
 
 Most methods receive named arguments encapsulated into a table, so that the order in which the argument are typed is flexible.  Many functions allow different combinations of arguments to be configured (varying method signatures).  For instance, these two snippets are both valid calls to the same method:
 ```lua
-AnimAPI.GenerateCharacter{ UserID = 1630228 }
+AnimAPI.GenerateCharacter{ UserID = 1630228, Rig = Enum.HumanoidRigType.R15 }
 ```
 ```lua
-AnimAPI.GenerateCharacter{ Appearance = game.workspace.CharacterAppearance }
+AnimAPI.GenerateCharacter{ Appearance = game.workspace.CharacterAppearance, Rig = Enum.HumanoidRigType.R15 }
 ```
 
 Also consider that Animation API automatically converts between similar types of objects (i.e. Vector3 and CFrame), so these two snippets will perform the same task:
