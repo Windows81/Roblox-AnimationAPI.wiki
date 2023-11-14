@@ -11,7 +11,6 @@ while not _G.AnimationAPI do wait() end
 It is recommended that you assign a script-local variable to the library once it has finished loading, preferably one that is distinctive from other variables in code.
 ```lua
 local AnimAPI = _G.AnimationAPI
-```
 
 --Loads the API in.
 while not f do wait(1) end
